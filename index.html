@@ -228,6 +228,29 @@ footer .gran-marca{text-decoration:underline;text-decoration-color:var(--ororosa
 /* Velo translúcido al pie de la foto del método */
 .metodo .marco::after{content:"";position:absolute;left:0;right:0;bottom:34px;height:70px;background:linear-gradient(transparent,rgba(36,19,30,.35));pointer-events:none}
 
+
+/* ===== Menú superior glassy flotante (2026-12-04, en local — espera el Sí de Lester) ===== */
+header{position:fixed;top:12px;left:12px;right:12px;z-index:60;border-radius:999px;
+ background:linear-gradient(180deg,rgba(250,245,240,.14),rgba(250,245,240,.03) 55%),rgba(36,19,30,.62);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid rgba(183,110,121,.5);
+ box-shadow:0 14px 34px rgba(20,8,16,.38),inset 0 1px 0 rgba(250,245,240,.28),inset 0 -1px 0 rgba(0,0,0,.18)}
+header .barra{gap:14px;padding-top:8px;padding-bottom:8px}
+header .btn{border-radius:999px}
+header .idiomas button{border-radius:999px}
+header .idiomas button:first-child{border-radius:999px 0 0 999px}
+header .idiomas button:last-child{border-radius:0 999px 999px 0}
+header nav a{padding:8px 13px;border-radius:999px;transition:background .18s ease}
+header nav a:hover{background:rgba(250,245,240,.14)}
+body{padding-top:86px}
+section[id]{scroll-margin-top:104px}
+@media(max-width:760px){
+ header{border-radius:30px}
+ header .barra{flex-wrap:wrap;justify-content:center}
+ body{padding-top:132px}
+ section[id]{scroll-margin-top:150px}
+}
+
 /* Revelado suave al entrar (solo transform/opacity) */
 .revela{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .revela.visible{opacity:1;transform:none}
