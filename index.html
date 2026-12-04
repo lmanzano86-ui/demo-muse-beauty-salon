@@ -17,6 +17,7 @@
 <meta name="twitter:image" content="https://lmanzano86-ui.github.io/demo-muse-beauty-salon/imgs/hero.jpg">
 <meta name="theme-color" content="#24131E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2324131E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23FAF5F0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<noscript><style>.revela{opacity:1 !important;transform:none !important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -88,7 +89,7 @@ nav a.nl{color:var(--fondo);text-decoration:none;font-weight:600;font-size:15px;
 .prueba .estrellas{color:var(--estrella);letter-spacing:2px}
 .hebra{display:block;width:100%;height:26px;margin-top:36px}
 .hero-foto{margin-top:0}
-.hero-foto img{width:100%;height:min(62vw,520px);object-fit:cover;object-position:center 22%}
+.hero-foto img{width:100%;height:min(62vw,520px);object-fit:cover;object-position:center 30%}
 .nota-foto{background:var(--ciruela);color:var(--pie-suave);font-size:13px;padding:10px 20px;text-align:center}
 /* Secciones */
 section{padding:var(--espacio-seccion) 0}
@@ -152,6 +153,55 @@ footer a{color:var(--fondo)}
 .hero .anim{animation:subir .7s ease both}
 .hero .anim2{animation:subir .7s .15s ease both}
 @media(prefers-reduced-motion:reduce){.hero .anim,.hero .anim2{animation:none}.btn{transition:none}}
+
+/* ===== Pasada de lujo (2026-12-04, en local — espera el Sí de Lester) ===== */
+::selection{background:var(--ciruela);color:var(--fondo)}
+:focus-visible{outline:2px solid var(--hibisco);outline-offset:3px}
+header{border-bottom:1px solid var(--rosa-palido);box-shadow:0 1px 0 rgba(250,245,240,.14)}
+.marca em{font-size:1.12em}
+/* Hero: monograma fantasma y filete doble */
+.hero{position:relative}
+.hero .contenedor{position:relative;z-index:1}
+.monograma{position:absolute;top:6px;right:-30px;font-family:var(--fuente-titular);font-style:italic;font-size:clamp(220px,34vw,430px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(250,245,240,.16);pointer-events:none;user-select:none;z-index:0}
+.doble-filete{border:0;border-top:1px solid var(--rosa-palido);position:relative;margin:0}
+.doble-filete::after{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid rgba(233,201,207,.45)}
+.hero h1{letter-spacing:.005em}
+.hero-foto{padding:0 20px;background:var(--ciruela)}
+.hero-foto img{border:1px solid rgba(250,245,240,.35);outline:1px solid rgba(36,19,30,.6);outline-offset:-14px}
+.nota-foto{letter-spacing:.06em;font-style:italic;font-family:var(--fuente-titular);font-size:15px}
+/* Carta: filas con aire de menú de casa fina */
+.grupo-titulo{display:flex;align-items:center;gap:16px}
+.grupo-titulo::after{content:"";flex:1;border-top:1px solid var(--linea)}
+.carta li{transition:background .18s ease;padding-left:10px;padding-right:10px;margin-left:-10px;margin-right:-10px}
+.carta li:hover{background:var(--crema-rosa)}
+.carta .precio{font-size:26px}
+.carta .nom{letter-spacing:.01em}
+/* Fotos de sección: marco desplazado */
+.marco{position:relative;margin-top:36px}
+.marco::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:1px solid var(--ciruela);pointer-events:none}
+.marco img{position:relative;width:100%;object-fit:cover}
+.marco .pie-foto{position:relative;font-family:var(--fuente-titular);font-style:italic;font-size:16.5px;color:var(--suave);margin-top:22px}
+/* Sello circular para Raisa */
+.sello{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:1px solid var(--ciruela);border-radius:50%;font-family:var(--fuente-titular);font-style:italic;font-size:29px;color:var(--ciruela);flex-shrink:0;position:relative}
+.sello::after{content:"";position:absolute;inset:4px;border:1px solid var(--linea);border-radius:50%}
+.persona.destacada{display:flex;gap:20px;align-items:center}
+.equipo-lista>*{min-width:0}
+.persona.destacada>div{min-width:0}
+.persona .nombre{overflow-wrap:break-word}
+.persona.destacada .rol{font-family:var(--fuente-titular);font-style:italic;font-size:19px;color:var(--ciruela)}
+/* Prueba: marca de agua tipográfica */
+.prueba-sec{position:relative;overflow:clip}
+.prueba-sec .contenedor{position:relative;z-index:1}
+.agua{position:absolute;right:-10px;bottom:-58px;font-family:var(--fuente-titular);font-style:italic;font-size:clamp(150px,24vw,260px);line-height:1;color:rgba(36,19,30,.055);pointer-events:none;user-select:none}
+/* Cierre y pie: monograma grande */
+.cierre .sello{border-color:var(--fondo);color:var(--fondo);margin-bottom:20px}
+.cierre .sello::after{border-color:rgba(250,245,240,.3)}
+footer .gran-marca{font-family:var(--fuente-titular);font-style:italic;font-size:clamp(44px,8vw,72px);color:var(--fondo);line-height:1.05;display:block;margin-bottom:14px}
+/* Revelado suave al entrar (solo transform/opacity) */
+.revela{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.revela.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.carta li{transition:none}}
+
 </style>
 </head>
 <body>
@@ -175,7 +225,8 @@ footer a{color:var(--fondo)}
 <main id="contenido">
  <!-- HERO -->
  <div class="hero">
-  <div class="contenedor">
+  <span class="monograma" aria-hidden="true">M</span>
+ <div class="contenedor">
    <p class="etiqueta anim" data-es="Salón dominicano en Waters Ave · Tampa" data-en="Dominican salon on Waters Ave · Tampa">Salón dominicano en Waters Ave · Tampa</p>
    <h1 class="anim" data-es="El blowout dominicano, como debe ser: liso, suelto y con brillo de espejo." data-en="The Dominican blowout, done right: sleek, flowing, mirror-shine hair.">El blowout dominicano, como debe ser: liso, suelto y con brillo de espejo.</h1>
    <p class="lema anim2" data-es="Rolos, silk press y color con manos dominicanas. Sales con el cabello moviéndose — y con la cita siguiente ya pensada." data-en="Rollers, silk press and color by Dominican hands. You leave with your hair moving — and your next visit already on your mind.">Rolos, silk press y color con manos dominicanas. Sales con el cabello moviéndose — y con la cita siguiente ya pensada.</p>
@@ -186,6 +237,7 @@ footer a{color:var(--fondo)}
    </div>
    <p class="prueba anim2"><span class="estrellas" aria-hidden="true">★★★★★</span> <strong>4.9</strong> · <span data-es="82 reseñas en Booksy" data-en="82 reviews on Booksy">82 reseñas en Booksy</span></p>
   </div>
+  <hr class="doble-filete">
   <svg class="hebra" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,13 C200,2 400,24 600,13 C800,2 1000,24 1200,13" fill="none" stroke="#B4233A" stroke-width="2.5"/></svg>
   <div class="hero-foto"><img src="imgs/hero.jpg" width="941" height="1672" alt="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-es="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-en="Client at Muse Beauty Salon with sleek, shiny hair after a blowout" fetchpriority="high"></div>
   <p class="nota-foto" data-es="Fotos de muestra: se sustituyen por fotos reales del salón tras la visita." data-en="Sample photos: they will be replaced with real salon photos after the visit.">Fotos de muestra: se sustituyen por fotos reales del salón tras la visita.</p>
@@ -194,7 +246,7 @@ footer a{color:var(--fondo)}
  <!-- SERVICIOS -->
  <section id="servicios">
   <div class="contenedor">
-   <div class="cab-sec">
+   <div class="cab-sec revela">
     <p class="etiqueta" data-es="Servicios y precios" data-en="Services &amp; prices">Servicios y precios</p>
     <h2 data-es="La carta de Muse" data-en="The Muse menu">La carta de Muse</h2>
     <p data-es="Precios públicos de su página de Booksy (diciembre de 2026). El precio final se confirma en el salón según el largo y el estado de tu cabello." data-en="Public prices from her Booksy page (December 2026). Your final price is confirmed at the salon based on your hair's length and condition.">Precios públicos de su página de Booksy (diciembre de 2026). El precio final se confirma en el salón según el largo y el estado de tu cabello.</p>
@@ -227,7 +279,7 @@ footer a{color:var(--fondo)}
  <!-- MÉTODO -->
  <section class="metodo">
   <div class="contenedor">
-   <div class="cab-sec">
+   <div class="cab-sec revela">
     <p class="etiqueta" data-es="El método dominicano" data-en="The Dominican method">El método dominicano</p>
     <h2 data-es="Así sale un blowout de Muse" data-en="How a Muse blowout happens">Así sale un blowout de Muse</h2>
     <p data-es="La técnica que las clientas de Raisa cruzan Tampa buscando, paso a paso." data-en="The technique Raisa's clients cross Tampa for, step by step.">La técnica que las clientas de Raisa cruzan Tampa buscando, paso a paso.</p>
@@ -237,30 +289,31 @@ footer a{color:var(--fondo)}
     <div class="paso"><h3 data-es="2 · Secado con dirección" data-en="2 · Directed blow-dry">2 · Secado con dirección</h3><p data-es="Cepillo y secador en la dirección de la hebra: ahí nace el brillo de espejo." data-en="Brush and dryer following the strand: that is where the mirror shine is born.">Cepillo y secador en la dirección de la hebra: ahí nace el brillo de espejo.</p></div>
     <div class="paso"><h3 data-es="3 · Acabado suelto" data-en="3 · Flowing finish">3 · Acabado suelto</h3><p data-es="El toque final de silk press deja el cabello liso, ligero y moviéndose solo." data-en="The final silk-press touch leaves hair straight, light and moving on its own.">El toque final de silk press deja el cabello liso, ligero y moviéndose solo.</p></div>
    </div>
-   <div class="metodo-foto"><img src="imgs/metodo.jpg" width="1200" height="900" loading="lazy" alt="Cabello largo, liso y brillante tras un silk press" data-alt-es="Cabello largo, liso y brillante tras un silk press" data-alt-en="Long, sleek, shiny hair after a silk press"></div>
+   <div class="marco"><img src="imgs/metodo.jpg" width="1200" height="900" loading="lazy" style="height:380px" alt="Interior de un salón de belleza elegante" data-alt-es="Interior de un salón de belleza elegante" data-alt-en="Elegant beauty salon interior"><p class="pie-foto" style="color:var(--sobre-ciruela)" data-es="El acabado se trabaja hebra a hebra, sin prisa." data-en="The finish is worked strand by strand, unhurried.">El acabado se trabaja hebra a hebra, sin prisa.</p></div>
   </div>
  </section>
 
  <!-- EQUIPO -->
  <section id="equipo">
   <div class="contenedor">
-   <div class="cab-sec">
+   <div class="cab-sec revela">
     <p class="etiqueta" data-es="El equipo" data-en="The team">El equipo</p>
     <h2 data-es="Cuatro pares de manos, una firma" data-en="Four pairs of hands, one signature">Cuatro pares de manos, una firma</h2>
     <p data-es="Raisa responde personalmente las reseñas de sus clientas en Booksy — ese trato cercano es el mismo que recibes en la silla." data-en="Raisa personally replies to her clients' reviews on Booksy — that same close care is what you get in the chair.">Raisa responde personalmente las reseñas de sus clientas en Booksy — ese trato cercano es el mismo que recibes en la silla.</p>
    </div>
-   <div class="equipo-lista">
-    <div class="persona destacada"><p class="nombre">Raisa López</p><p class="rol" data-es="Dueña y estilista estrella — blowout dominicano, silk press y color" data-en="Owner &amp; lead stylist — Dominican blowout, silk press and color">Dueña y estilista estrella — blowout dominicano, silk press y color</p></div>
+   <div class="equipo-lista revela">
+    <div class="persona destacada"><span class="sello" aria-hidden="true">R</span><div><p class="nombre">Raisa López</p><p class="rol" data-es="Dueña y estilista estrella — blowout dominicano, silk press y color" data-en="Owner &amp; lead stylist — Dominican blowout, silk press and color">Dueña y estilista estrella — blowout dominicano, silk press y color</p></div></div>
     <div class="persona"><p class="nombre">Janys</p><p class="rol" data-es="Estilista" data-en="Stylist">Estilista</p></div>
     <div class="persona"><p class="nombre">Dani</p><p class="rol" data-es="Estilista" data-en="Stylist">Estilista</p></div>
     <div class="persona"><p class="nombre">Jennifer</p><p class="rol" data-es="Estilista" data-en="Stylist">Estilista</p></div>
    </div>
-   <div class="metodo-foto"><img src="imgs/color.jpg" width="1200" height="801" loading="lazy" alt="Trabajo de color y lavado en un salón de belleza" data-alt-es="Trabajo de color y lavado en un salón de belleza" data-alt-en="Color and wash work at a beauty salon"></div>
+   <div class="marco"><img src="imgs/color.jpg" width="1200" height="801" loading="lazy" style="height:340px" alt="Lavado de cabello en el lavacabezas de un salón" data-alt-es="Lavado de cabello en el lavacabezas de un salón" data-alt-en="Hair wash at a salon shampoo bowl"><p class="pie-foto" data-es="Color y cuidado en la misma visita." data-en="Color and care in the same visit.">Color y cuidado en la misma visita.</p></div>
   </div>
  </section>
 
  <!-- PRUEBA -->
  <section class="prueba-sec">
+  <span class="agua" aria-hidden="true">Muse</span>
   <div class="contenedor">
    <p class="etiqueta" style="color:var(--hibisco)" data-es="Lo que dicen sus clientas" data-en="What her clients say">Lo que dicen sus clientas</p>
    <p class="cita" style="margin-top:14px">“One of the best Dominican hairstylist in Tampa.”</p>
@@ -276,11 +329,11 @@ footer a{color:var(--fondo)}
  <!-- VISITA -->
  <section id="visita">
   <div class="contenedor">
-   <div class="cab-sec">
+   <div class="cab-sec revela">
     <p class="etiqueta" data-es="Visítanos" data-en="Visit us">Visítanos</p>
     <h2 data-es="En la plaza de Waters Ave" data-en="In the Waters Ave plaza">En la plaza de Waters Ave</h2>
    </div>
-   <div class="visita-grid">
+   <div class="visita-grid revela">
     <div>
      <div class="dato"><p class="k" data-es="Dirección" data-en="Address">Dirección</p><p class="v">2202 W Waters Ave Ste 7, Tampa, FL 33604</p></div>
      <div class="dato"><p class="k" data-es="Teléfono" data-en="Phone">Teléfono</p><p class="v"><a href="tel:+18135329272">(813) 532-9272</a></p></div>
@@ -304,6 +357,7 @@ footer a{color:var(--fondo)}
  <!-- CIERRE -->
  <section class="cierre">
   <div class="contenedor">
+   <span class="sello" aria-hidden="true">M</span>
    <h2 data-es="Tu cabello, en su mejor versión" data-en="Your hair, at its best">Tu cabello, en su mejor versión</h2>
    <p data-es="Reserva en línea en menos de un minuto y llega directo a la silla de Raisa y su equipo." data-en="Book online in under a minute and head straight to Raisa and her team's chair.">Reserva en línea en menos de un minuto y llega directo a la silla de Raisa y su equipo.</p>
    <a class="btn btn-reserva" href="https://citaspro.newageprosystem.com" target="_blank" rel="noopener" data-es="Reservar cita" data-en="Book appointment">Reservar cita</a>
@@ -313,6 +367,7 @@ footer a{color:var(--fondo)}
 
 <footer>
  <div class="contenedor">
+  <span class="gran-marca">Muse Beauty Salon</span>
   <p><strong style="color:var(--fondo)">Muse Beauty Salon</strong> · 2202 W Waters Ave Ste 7, Tampa, FL 33604 · <a href="tel:+18135329272">(813) 532-9272</a></p>
   <p style="margin-top:8px" data-es="Salón dominicano: blowout, silk press, color, balayage y extensiones. Sin rastreadores en este sitio." data-en="Dominican salon: blowout, silk press, color, balayage and extensions. No trackers on this site.">Salón dominicano: blowout, silk press, color, balayage y extensiones. Sin rastreadores en este sitio.</p>
   <div class="pie-links">
@@ -344,6 +399,15 @@ function setLang(lang){
  var guardado = 'es';
  try{ guardado = localStorage.getItem('muse-lang') || 'es'; }catch(e){}
  if(guardado === 'en'){ setLang('en'); }
+})();
+</script>
+<script>
+(function(){
+ var els=document.querySelectorAll('.revela');
+ if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('visible')}); return; }
+ var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('visible'); io.unobserve(x.target); } }); },{threshold:.12});
+ els.forEach(function(e){ io.observe(e); });
+ setTimeout(function(){ els.forEach(function(e){ e.classList.add('visible'); }); },2500);
 })();
 </script>
 </body>
