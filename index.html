@@ -43,7 +43,7 @@
 :root{
  --fondo:#FAF5F0; --ciruela:#24131E; --ciruela-2:#31202C; --hibisco:#B4233A; --hibisco-osc:#8E1B2E;
  --texto:#2A1D26; --suave:#5E4B57; --linea:#E4D8DE; --dorado:#B98A1D;
- --sobre-ciruela:#E8D8DF; --pie-suave:#CBB9C2; --rosa-palido:#E9C9CF; --estrella:#E8B84B; --puntos:#C9B4BE; --crema-rosa:#F3EAE6; --blanco:#FFFFFF; --lema:#F1E4EA;
+ --sobre-ciruela:#E8D8DF; --ororosa:#B76E79; --ororosa-suave:rgba(183,110,121,.45); --pie-suave:#CBB9C2; --rosa-palido:#E9C9CF; --estrella:#E8B84B; --puntos:#C9B4BE; --crema-rosa:#F3EAE6; --blanco:#FFFFFF; --lema:#F1E4EA;
  --fuente-titular:'Cormorant Garamond',Georgia,serif; --fuente-cuerpo:'Manrope',Arial,sans-serif;
  --espacio-seccion:72px; --espacio-bloque:32px; --espacio-tarjeta:20px; --espacio-control:12px;
 }
@@ -197,6 +197,37 @@ header{border-bottom:1px solid var(--rosa-palido);box-shadow:0 1px 0 rgba(250,24
 .cierre .sello{border-color:var(--fondo);color:var(--fondo);margin-bottom:20px}
 .cierre .sello::after{border-color:rgba(250,245,240,.3)}
 footer .gran-marca{font-family:var(--fuente-titular);font-style:italic;font-size:clamp(44px,8vw,72px);color:var(--fondo);line-height:1.05;display:block;margin-bottom:14px}
+
+/* ===== Transparencias y oro rosa (2026-12-04, en local — espera el Sí de Lester) ===== */
+/* Cabecera de vidrio oscuro translúcido */
+header{background:rgba(36,19,30,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ororosa-suave)}
+/* Monograma y filetes en oro rosa */
+.monograma{-webkit-text-stroke:1px rgba(183,110,121,.5)}
+.doble-filete{border-top-color:var(--ororosa-suave)}
+.doble-filete::after{border-top-color:rgba(183,110,121,.25)}
+.hebra path{stroke:var(--ororosa)}
+/* Sello de Raisa y del cierre con aro de oro rosa */
+.sello{border-color:var(--ororosa)}
+.sello::after{border-color:var(--ororosa-suave)}
+.cierre .sello{border-color:var(--ororosa)}
+/* Marcos desplazados en oro rosa */
+.marco::before{border-color:var(--ororosa-suave)}
+/* Regla de grupo: degradado ciruela → oro rosa → transparente */
+.grupo-titulo::after{border-top:0;height:1px;background:linear-gradient(90deg,var(--ororosa-suave),rgba(183,110,121,.12),transparent)}
+/* Marca de agua en oro rosa translúcido */
+.agua{color:rgba(183,110,121,.08)}
+/* Chip de vidrio sobre la foto principal */
+.hero-foto{position:relative}
+.vidrio{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;z-index:2;background:rgba(36,19,30,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--ororosa-suave);color:var(--fondo);padding:12px 22px;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.vidrio .estrellas{color:#E8B84B;letter-spacing:2px}
+@media(max-width:560px){.vidrio{bottom:52px;font-size:13.5px;padding:10px 16px}}
+/* Brillo de oro rosa en el cierre */
+.cierre{background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(183,110,121,.22),transparent 60%),var(--ciruela)}
+/* Nombre grande del pie con subrayado de oro rosa translúcido */
+footer .gran-marca{text-decoration:underline;text-decoration-color:var(--ororosa-suave);text-decoration-thickness:1px;text-underline-offset:10px}
+/* Velo translúcido al pie de la foto del método */
+.metodo .marco::after{content:"";position:absolute;left:0;right:0;bottom:34px;height:70px;background:linear-gradient(transparent,rgba(36,19,30,.35));pointer-events:none}
+
 /* Revelado suave al entrar (solo transform/opacity) */
 .revela{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .revela.visible{opacity:1;transform:none}
@@ -239,7 +270,7 @@ footer .gran-marca{font-family:var(--fuente-titular);font-style:italic;font-size
   </div>
   <hr class="doble-filete">
   <svg class="hebra" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0,13 C200,2 400,24 600,13 C800,2 1000,24 1200,13" fill="none" stroke="#B4233A" stroke-width="2.5"/></svg>
-  <div class="hero-foto"><img src="imgs/hero.jpg" width="941" height="1672" alt="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-es="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-en="Client at Muse Beauty Salon with sleek, shiny hair after a blowout" fetchpriority="high"></div>
+  <div class="hero-foto"><div class="vidrio"><span class="estrellas" aria-hidden="true">★★★★★</span> <strong>4.9</strong> · <span data-es="82 reseñas en Booksy" data-en="82 reviews on Booksy">82 reseñas en Booksy</span></div><img src="imgs/hero.jpg" width="941" height="1672" alt="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-es="Clienta en Muse Beauty Salon con el cabello liso y brillante tras un blowout" data-alt-en="Client at Muse Beauty Salon with sleek, shiny hair after a blowout" fetchpriority="high"></div>
   <p class="nota-foto" data-es="Fotos de muestra: se sustituyen por fotos reales del salón tras la visita." data-en="Sample photos: they will be replaced with real salon photos after the visit.">Fotos de muestra: se sustituyen por fotos reales del salón tras la visita.</p>
  </div>
 
